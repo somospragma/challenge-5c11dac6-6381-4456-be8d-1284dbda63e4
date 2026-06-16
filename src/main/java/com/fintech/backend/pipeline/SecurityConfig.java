@@ -1,0 +1,26 @@
+package com.fintech.backend.pipeline;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+
+    @Bean
+    public AuthenticationFilter authenticationFilter() {
+        return new AuthenticationFilter();
+    }
+
+    protected void configure(HttpSecurity http) throws Exception {
+        http
+           .authorizeRequests()
+           .antMatchers("/api/public/**").permitAll()
+           .anyRequest().authenticated()
+           .and()
+           .addFilterBefore(authenticationFilter(), UsernamePasswordAuthenticationFilter.class);
+    }
+}

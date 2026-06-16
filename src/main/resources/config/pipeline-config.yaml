@@ -1,0 +1,26 @@
+# Configuración del pipeline CI/CD
+# Esta es una configuración de ejemplo y debe ser adaptada según las necesidades específicas del proyecto.
+
+# Etapa de compilación
+build:
+  steps:
+    - name: "Compilar proyecto"
+      command: "./mvnw clean package"
+
+# Etapa de pruebas unitarias
+test:
+  steps:
+    - name: "Ejecutar pruebas unitarias"
+      command: "./mvnw test"
+
+# Etapa de análisis de seguridad
+security:
+  steps:
+    - name: "Analizar seguridad"
+      command: "./security-scan.sh"
+
+# Etapa de despliegue
+deploy:
+  steps:
+    - name: "Desplegar proyecto"
+      command: "./deploy.sh"
